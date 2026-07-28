@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 20px;
+            border: 1px solid #1a1a1a;
+            border-radius: 8px;
+        }
+        .header {
+            text-align: center;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #1a1a1a;
+        }
+        .logo {
+            color: #00ff41; /* Verde Matrix/Terminal */
+            font-weight: bold;
+            font-size: 24px;
+            letter-spacing: -1px;
+        }
+        .content {
+            padding: 30px 0;
+            line-height: 1.6;
+        }
+        .code-box {
+            background-color: #111111;
+            border: 1px dashed #00ff41;
+            color: #00ff41;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 32px;
+            text-align: center;
+            padding: 20px;
+            margin: 20px 0;
+            letter-spacing: 10px;
+        }
+        .footer {
+            font-size: 12px;
+            color: #666666;
+            text-align: center;
+            margin-top: 20px;
+        }
+        .btn {
+            display: inline-block;
+            background-color: #00ff41;
+            color: #000000;
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">NetAnalyst_</div>
+        </div>
+        <div class="content">
+            <p>Olá, <%= username %></p>
+            <p>Sua conta está quase pronta. Para finalizar o acesso ao seu dashboard de monitoramento, utilize o código de verificação abaixo:</p>
+            
+            <div class="code-box">
+                <strong><%= code%></strong>
+            </div>
+
+            <p>Ou clique no botão abaixo para validar automaticamente:</p>
+            <div style="text-align: center;">
+                <a href="<%= freshLink %>" class="btn">VERIFICAR CONTA</a>
+            </div>
+        </div>
+        <div class="footer">
+            <p>Este é um e-mail automático do sistema netAnalyst.<br>
+            Se você não solicitou este acesso, ignore esta mensagem.</p>
+        </div>
+    </div>
+</body>
+</html>

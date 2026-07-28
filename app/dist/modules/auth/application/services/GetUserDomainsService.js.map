@@ -1,0 +1,1 @@
+{"version":3,"file":"GetUserDomainsService.js","sourceRoot":"","sources":["../../../../../modules/auth/application/services/GetUserDomainsService.ts"],"names":[],"mappings":"AAAA;;GAEG;AAKH,MAAM,OAAO,qBAAqB;IACZ;IAApB,YAAoB,cAA+B;QAA/B,mBAAc,GAAd,cAAc,CAAiB;IAAG,CAAC;IAEvD,KAAK,CAAC,OAAO,CAAC,MAAc;QAC1B,OAAO,IAAI,CAAC,cAAc,CAAC,sBAAsB,CAAC,MAAM,CAAC,CAAA;IAC3D,CAAC;CACF"}

@@ -1,0 +1,136 @@
+@base = http://localhost:5000
+# Colar o token retornado pelo login
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjQyLCJlbWFpbCI6ImZlbGlwZWxpbWFmZXJyZWlyYTIxQGdtYWlsLmNvbSIsImlhdCI6MTc4NTE5NTE2OCwiZXhwIjoxNzg1MjgxNTY4fQ.-7cVku4oQI0eH-5AO7ry93BitnI7gD8skF5Bj-4gDBs
+# Mesma chave configurada em BOT_API_KEY no .env
+@botKey = bcc22df0cc816a9cd68a5796da4c84b900d8a29b915ec6fb
+
+### Health check
+GET {{base}}/health
+
+### Registrar usuário
+POST {{base}}/user
+Content-Type: application/json
+
+{
+    "name": "fellipe",
+    "email": "felipelimaferreira21@gmail.com",
+    "passkey": "123456"
+}
+
+### Login
+POST {{base}}/login
+Content-Type: application/json
+
+{
+    "email": "felipelimaferreira21@gmail.com",
+    "passkey": "kima098"
+}
+
+### Listar usuários (protegido)
+GET {{base}}/user/all
+Authorization: Bearer {{token}}
+
+### Buscar próprio usuário (protegido)
+GET {{base}}/user/felipelimaferreira21@gmail.com
+Authorization: Bearer {{token}}
+
+### Adicionar domínio (protegido)
+POST {{base}}/domain
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "email": "felipelimaferreira21@gmail.com",
+    "domain": { "url": "https://youtube.com" }
+}
+
+### Resumo de domínios (protegido)
+GET {{base}}/domain
+Authorization: Bearer {{token}}
+
+### Listar meus domínios com IDs (protegido)
+GET {{base}}/domains
+Authorization: Bearer {{token}}
+
+### Cadastrar bot manualmente (protegido)
+POST {{base}}/bot
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "ip": "192.0.2.10",
+    "region": "sa-east-1",
+    "operatorName": "Example ISP",
+    "isResidential": true,
+    "osInfo": "Linux",
+    "version": "1.0.0"
+}
+
+### Listar bots (protegido)
+GET {{base}}/bot
+Authorization: Bearer {{token}}
+
+### Saúde dos bots (protegido)
+GET {{base}}/bot/health
+Authorization: Bearer {{token}}
+
+### Bot: listar domínios ativos (requer x-api-key)
+GET {{base}}/bot/domains
+x-api-key: {{botKey}}
+
+### Bot: criar log (requer x-api-key)
+# botIP deve corresponder a um bot cadastrado para atualizar lastSeen
+POST {{base}}/log/create
+Content-Type: application/json
+x-api-key: {{botKey}}
+
+{
+    "domainId": 1,
+    "statusCode": 200,
+    "latencyMs": 120.5,
+    "method": "HEAD",
+    "botIP": "192.0.2.10"
+}
+
+### Consultar logs de um domínio (protegido)
+POST {{base}}/log
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "domain_id": 1
+}
+
+### Analytics: resumo do domínio (protegido)
+GET {{base}}/domain/1/summary?hours=24
+Authorization: Bearer {{token}}
+
+### Analytics: composição por região (protegido)
+GET {{base}}/domain/1/composition?hours=24
+Authorization: Bearer {{token}}
+
+### Analytics: por região (protegido)
+GET {{base}}/domain/1/by-region?hours=24
+Authorization: Bearer {{token}}
+
+### Analytics: infra do domínio (protegido)
+GET {{base}}/domain/1/infra?hours=24
+Authorization: Bearer {{token}}
+
+### Bot: enviar alerta (requer x-api-key)
+POST {{base}}/alerts/send
+Content-Type: application/json
+x-api-key: {{botKey}}
+
+{
+    "userId": 1,
+    "domainId": 1,
+    "type": "error",
+    "domainUrl": "https://example.com",
+    "statusCode": 500,
+    "message": "Domain returned HTTP 500"
+}
+
+### Listar alertas do próprio usuário (protegido)
+GET {{base}}/alerts/1?pending=true
+Authorization: Bearer {{token}}
