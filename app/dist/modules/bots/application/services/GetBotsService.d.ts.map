@@ -1,1 +1,0 @@
-{"version":3,"file":"GetBotsService.d.ts","sourceRoot":"","sources":["../../../../../modules/bots/application/services/GetBotsService.ts"],"names":[],"mappings":"AAAA;;GAEG;AAEH,OAAO,KAAK,EAAE,cAAc,EAAE,MAAM,2CAA2C,CAAA;AAC/E,OAAO,KAAK,EAAE,SAAS,EAAE,MAAM,8BAA8B,CAAA;AAE7D,qBAAa,cAAc;IACb,OAAO,CAAC,aAAa;gBAAb,aAAa,EAAE,cAAc;IAE3C,OAAO,IAAI,OAAO,CAAC,SAAS,EAAE,CAAC;CAGtC"}

@@ -1,6 +1,0 @@
-/**
- * Analytics Routes (client-facing)
- */
-declare const router: import("express-serve-static-core").Router;
-export default router;
-//# sourceMappingURL=analyticsRoutes.d.ts.map

@@ -1,11 +1,5 @@
-monitor/databasse/__pycache__/
 /node_modules
 .env
-/monitor/send.py
-/monitor/error.txt 
-/monitor/__pycache__/
-/monitor/venv
 /app/generated/prisma
-/bot/netanalyst-bot
-/bot/netanalyst-bot-*
 package-lock.json
+*.http

@@ -1,6 +1,6 @@
-@base = http://localhost:5000
+@base = https://netanalyst.ddns.net
 # Colar o token retornado pelo login
-@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjQyLCJlbWFpbCI6ImZlbGlwZWxpbWFmZXJyZWlyYTIxQGdtYWlsLmNvbSIsImlhdCI6MTc4NTE5NTE2OCwiZXhwIjoxNzg1MjgxNTY4fQ.-7cVku4oQI0eH-5AO7ry93BitnI7gD8skF5Bj-4gDBs
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjQzLCJlbWFpbCI6ImZlbGxpcGUuZmVycmVpcmEuZ2JAZ21haWwuY29tIiwiaWF0IjoxNzg1NTEyOTAxLCJleHAiOjE3ODU1OTkzMDF9.3Chg-xJHRBSSRN4PPTR-VPmXuWH2PwuBvrgbXj-6gmo
 # Mesma chave configurada em BOT_API_KEY no .env
 @botKey = bcc22df0cc816a9cd68a5796da4c84b900d8a29b915ec6fb
 
@@ -22,7 +22,7 @@ POST {{base}}/login
 Content-Type: application/json
 
 {
-    "email": "felipelimaferreira21@gmail.com",
+    "email": "fellipe.ferreira.gb@gmail.com",
     "passkey": "kima098"
 }
 
@@ -40,8 +40,8 @@ Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
-    "email": "felipelimaferreira21@gmail.com",
-    "domain": { "url": "https://youtube.com" }
+    "email": "fellipe.ferreira.gb@gmail.com",
+    "domain": { "url": "https://netanalyst.ddns.net" }
 }
 
 ### Resumo de domínios (protegido)
@@ -98,7 +98,7 @@ Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
-    "domain_id": 1
+    "domain_id": 43
 }
 
 ### Analytics: resumo do domínio (protegido)
